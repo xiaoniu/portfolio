@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>牛佳俊 · 个人作品集</title>
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#143444">
+<style>
+:root{
+  --ink:#162c3c;--text:#425767;--muted:#536b79;--accent:#0a716e;
+  --line:#dbe4e8;--canvas:#f0f4f6;
+  --gap:clamp(16px,1.8vw,24px);--nav:56px
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--nav)}
+body{margin:0;min-height:100dvh;background:var(--canvas);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{width:min(1100px,92%);margin-inline:auto}
+h1,h2,p,figure{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;padding:0;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid #188c86;outline-offset:4px}
+::selection{background:#bbe6dc;color:#122e3a}
+header{position:relative;overflow:hidden;background:linear-gradient(112deg,#132a3c,#143949 75%,#15414d);color:white}
+.wave{position:absolute;right:0;top:0;width:63%;height:100%;pointer-events:none}
+header .wrap{position:relative;padding:33px 0 35px}
+.kicker{display:flex;align-items:center;gap:12px;color:#a1e2d8;font-size:13px;letter-spacing:.15em;font-weight:500}
+.kicker::before{content:"";width:26px;height:2px;background:#70cfc3}
+.kicker b{font:500 10px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.23em;color:#9abac3}
+h1{display:flex;align-items:center;gap:22px;margin-top:10px;font-size:38px;font-weight:650;line-height:1.35;letter-spacing:.045em}
+.role{display:flex;align-items:center;gap:22px;color:#e0ecf1;font-size:18px;font-weight:450;letter-spacing:.025em}
+.role::before{content:"";height:21px;width:1px;background:#638493}
+nav{background:#fff;position:sticky;top:0;z-index:3;box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:stretch;height:var(--nav);gap:clamp(25px,3.5vw,52px)}
+nav a{position:relative;display:flex;align-items:center;color:var(--text);font-size:14px;font-weight:500;white-space:nowrap}
+nav a[aria-current],nav a:hover,summary:hover,footer a:hover{color:var(--accent)}
+nav a[aria-current]::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--accent)}
+.to-top{margin-left:auto;font-size:13px;gap:6px;color:var(--muted)}
+.to-top[hidden]{display:none}
+.icon{height:1.23em;width:1.23em;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.work,#more{padding:38px 0 44px}
+.work{border-bottom:1px solid #d2dde2}
+.heading,summary{display:flex;align-items:center;gap:14px}
+h2{font-size:27px;letter-spacing:.005em;line-height:1.4;font-weight:650}
+.num{display:flex;align-items:center;gap:13px;color:var(--accent);font:600 18px/1 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:-.04em}
+.num::after{content:"";width:1px;height:21px;background:#b5cacc;transform:rotate(18deg)}
+.date{display:flex;align-items:center;gap:7px;font-size:13px;margin-left:auto;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.intro{margin:12px 0 24px;color:var(--text);font-size:15px;line-height:1.85;text-wrap:pretty}
+figure{min-width:0;break-inside:avoid}
+figcaption{margin-top:13px;font-size:16px;font-weight:600;line-height:1.55}
+.note{display:block;font-size:14px;line-height:1.75;color:var(--text);font-weight:400;margin-top:5px;text-wrap:pretty}
+.image-button{display:grid;place-items:center;position:relative;width:100%;cursor:zoom-in;overflow:hidden;background:transparent}
+.image-button:focus-visible{outline-offset:-4px}
+img{display:block;width:100%;height:auto;object-fit:contain}
+.aicp-gallery,.ai-gallery,.project-pair,.sony-gallery,.sony-wide{display:grid;gap:clamp(24px,2.5vw,34px) var(--gap);align-items:start}
+.aicp-gallery{grid-template-columns:2.16fr 1fr 1fr}
+.aicp-management{grid-column:1/-1}
+.ai-gallery{grid-template-columns:1.773fr .69fr .786fr}
+.ai-activation{margin-top:clamp(24px,2.5vw,34px)}
+.project-pair{grid-template-columns:repeat(2,minmax(0,405px))}
+.pos{max-width:390px}
+.sony-gallery{grid-template-columns:minmax(0,1fr) 29%;align-items:start}
+summary{list-style:none;cursor:pointer;padding:22px 0;font-size:18px;font-weight:550;line-height:1.5}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;flex:none;margin:0 5px 4px 12px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);margin-block:4px 0}
+details[open]{padding-bottom:28px}
+details+details{border-top:1px solid var(--line)}
+details .intro{margin-top:0}
+#more{padding:16px 0}
+footer{border-top:1px solid #d2dde2;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px;padding:24px 0 36px}
+footer a{display:flex;align-items:center;gap:6px}
+dialog{padding:0;width:min(1100px,94vw);max-height:96dvh;border:1px solid #466271;border-radius:12px;background:#102634;color:white;overflow:auto}
+dialog::backdrop{background:#081720e6}
+.viewer-bar,.viewer-footer,.viewer-nav,.viewer-bar>div{display:flex;align-items:center;gap:14px}
+.viewer-bar,.viewer-footer{justify-content:space-between;padding:10px 18px}
+.viewer-bar{border-bottom:1px solid #354b58;font-size:14px}
+.viewer-count,.viewer-footer{font-size:12px;color:#c4d2da}
+dialog button{border:1px solid #59707c;border-radius:7px;min-width:38px;height:38px;line-height:1;font-size:20px}
+dialog button:hover{background:#2e4a59}
+.viewer-image{height:min(76dvh,calc(94dvh - 120px));padding:10px 12px 0}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .image-button::after{content:"";position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:50%;opacity:0;background:#133849d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l6 6M7 10h6M10 7v6'/%3E%3C/svg%3E") center no-repeat;transition:opacity .16s}
+  .image-button:hover::after{opacity:1}
+}
+@media(max-width:900px){
+  .note{font-size:13px}
+  h2{font-size:24px}
+}
+@media(max-width:740px){
+  :root{--nav:49px;--gap:16px}
+  .wrap{width:calc(100% - 36px)}
+  header .wrap{padding:24px 0 26px}
+  .wave{width:60%;opacity:.56;right:-9%}
+  h1{font-size:29px;gap:14px}
+  .role{font-size:15px;gap:14px}
+  .role::before{height:17px}
+  .kicker{font-size:12px;gap:9px}
+  nav .wrap{justify-content:space-between;gap:0}
+  nav a{font-size:clamp(12px,3.4vw,14px)}
+  nav .to-top{display:none}
+  .work{padding:26px 0 30px}
+  .heading,summary{gap:10px}
+  h2{font-size:21px}
+  .num{font-size:15px;gap:10px}
+  .num::after{height:17px}
+  .intro{font-size:14px;margin:11px 0 17px}
+  .date{font-size:12px;gap:5px}
+  .aicp-gallery,.ai-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aicp-headset,.ai-gallery figure:first-child{grid-column:1/-1}
+  .aicp-headset{width:min(100%,390px);justify-self:center}
+  .ai-gallery figure:not(:first-child) img{aspect-ratio:3/4}
+  .sony-gallery{grid-template-columns:1fr}
+  .remote{width:min(310px,100%);justify-self:center}
+  figcaption{font-size:15px;margin-top:10px}
+  .note{margin-top:4px}
+  summary{font-size:16px;padding:18px 0}
+  footer{font-size:12px}
+  .viewer-bar,.viewer-footer{padding:10px 12px;gap:8px}
+  .viewer-count{display:none}
+}
+@media(max-width:560px){
+  :root{--gap:12px}
+  #ai .heading,summary{display:grid;grid-template-columns:auto 1fr auto;row-gap:5px}
+  #ai .date,summary .date{grid-column:2;margin:0}
+  summary::after,details[open] summary::after{grid-column:3;grid-row:1/3;margin-left:2px}
+  #ai h2{font-size:clamp(17px,5.2vw,21px)}
+  .viewer-footer{font-size:11px}
+}
+@media(max-width:355px){
+  .project-pair,.ai-gallery,.aicp-gallery{grid-template-columns:1fr}
+  h1{gap:10px;font-size:25px}
+  .role{font-size:14px;gap:10px}
+}
+@media print{
+  @page{size:A4;margin:14mm}
+  body,header{background:white;color:var(--ink)}
+  .wrap{width:100%}
+  .role,.kicker{color:inherit}
+  header .wrap{padding:0 0 15px}
+  nav,footer,dialog,.wave{display:none}
+  .work{padding:15px 0;break-inside:avoid}
+  h2{font-size:20px}
+  .note{font-size:12px}
+  figcaption{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <svg class="wave" viewBox="0 0 850 150" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="tint" x1="0" y1="0" x2="1" y2="0">
+        <stop stop-color="#76cfc9" stop-opacity="0"/>
+        <stop offset=".4" stop-color="#86dbd1" stop-opacity=".18"/>
+        <stop offset=".85" stop-color="#8ce0db" stop-opacity=".4"/>
+        <stop offset="1" stop-color="#b2d8df" stop-opacity=".18"/>
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#tint)" stroke-width=".85">
+      <path d="M0 132.0 C180 127 225 25 415 74 S660 130 850 -64"/>
+      <path d="M0 134.4 C180 125 225 31 415 79 S660 122 850 -54"/>
+      <path d="M0 136.8 C180 123 225 37 415 84 S660 114 850 -44"/>
+      <path d="M0 139.2 C180 121 225 43 415 89 S660 106 850 -34"/>
+      <path d="M0 141.6 C180 119 225 49 415 94 S660 98 850 -24"/>
+      <path d="M0 144.0 C180 117 225 55 415 99 S660 90 850 -14"/>
+      <path d="M0 146.4 C180 115 225 61 415 104 S660 82 850 -4"/>
+      <path d="M0 148.8 C180 113 225 67 415 109 S660 74 850 6"/>
+      <path d="M0 151.2 C180 111 225 73 415 114 S660 66 850 16"/>
+      <path d="M0 153.6 C180 109 225 79 415 119 S660 58 850 26"/>
+      <path d="M0 156.0 C180 107 225 85 415 124 S660 50 850 36"/>
+      <path d="M0 158.4 C180 105 225 91 415 129 S660 42 850 46"/>
+      <path d="M0 160.8 C180 103 225 97 415 134 S660 34 850 56"/>
+      <path d="M0 163.2 C180 101 225 103 415 139 S660 26 850 66"/>
+      <path d="M0 165.6 C180 99 225 109 415 144 S660 18 850 76"/>
+      <path d="M0 168.0 C180 97 225 115 415 149 S660 10 850 86"/>
+      <path d="M0 170.4 C180 95 225 121 415 154 S660 2 850 96"/>
+      <path d="M0 172.8 C180 93 225 127 415 159 S660 -6 850 106"/>
+      <path d="M0 175.2 C180 91 225 133 415 164 S660 -14 850 116"/>
+      <path d="M0 177.6 C180 89 225 139 415 169 S660 -22 850 126"/>
+      <path d="M0 180.0 C180 87 225 145 415 174 S660 -30 850 136"/>
+      <path d="M0 182.4 C180 85 225 151 415 179 S660 -38 850 146"/>
+      <path d="M0 184.8 C180 83 225 157 415 184 S660 -46 850 156"/>
+      <path d="M0 187.2 C180 81 225 163 415 189 S660 -54 850 166"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="kicker">个人作品集<b lang="en" aria-hidden="true">PORTFOLIO</b></div>
+    <h1>牛佳俊<span class="role">Android 开发工程师</span></h1>
+  </div>
+</header>
+<nav aria-label="项目导航">
+  <div class="wrap">
+    <a href="#aicp" aria-current="location">AICP 云客服</a><a href="#ai">浙江意迈</a><a href="#robot">机器人控制</a><a href="#more">其他项目</a>
+    <a class="to-top" href="#top" hidden>返回顶部<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</nav>
+<div class="wrap">
+<main>
+<section class="work" id="aicp" aria-labelledby="aicp-title">
+  <div class="heading"><span class="num" aria-hidden="true">01</span><h2 id="aicp-title">AICP 云客服</h2><span class="date"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1.5a7.5 6 0 0 1 15 0V21"/></svg>独立开发</span></div>
+  <p class="intro">AICP 云客服为移动宽带装维师傅提供现场语音答疑。师傅处理工单时可以随时向 AI 提问，系统会将对话录音保存到对应工单。</p>
+  <div class="aicp-gallery">
+    <figure class="aicp-headset">
+      <button class="image-button" aria-label="放大查看AICP 小搭耳机"><img src="assets/images/aicp-headset.jpg" alt="AICP 小搭耳机" width="1254" height="1254" fetchpriority="high"></button>
+      <figcaption>小搭耳机<span class="note">装维师傅上门时戴上蓝牙耳机，不用拿起手机，就能一边操作设备一边听取 AI 的答复。</span></figcaption>
+    </figure>
+    <figure>
+      <button class="image-button" aria-label="放大查看CP 伙伴 · 耳机绑定"><img src="assets/images/aicp.jpg" alt="CP 伙伴 · 耳机绑定" width="1186" height="2560"></button>
+      <figcaption>CP 伙伴<span class="note">在手机 App 上搜索并绑定耳机，确认连接状态后即可开始语音对话。</span></figcaption>
+    </figure>
+    <figure>
+      <button class="image-button" aria-label="放大查看任务详情 · 工单管理"><img src="assets/images/aicp-task.jpg" alt="任务详情 · 工单管理" width="1260" height="2720"></button>
+      <figcaption>任务详情<span class="note">装维师傅在这里管理工单，查看服务地址和任务内容，开始或结束作业并提交反馈。</span></figcaption>
+    </figure>
+    <figure class="aicp-management">
+      <button class="image-button" aria-label="放大查看AICP 云客服 · 后台设备管理"><img src="assets/images/aicp-management.jpg" alt="AICP 云客服 · 后台设备管理" width="1880" height="851"></button>
+      <figcaption>后台设备管理<span class="note">管理员可以分别查看当前在线、已激活和已出库的耳机。选中在线设备，还能查看使用人、剩余电量、最近上报时间和位置轨迹。</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="work" id="ai" aria-labelledby="ai-title"><div class="heading"><span class="num" aria-hidden="true">02</span><h2 id="ai-title">浙江意迈智能科技有限公司</h2><span class="date"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg>2024.07 — 2026.01</span></div>
+  <p class="intro">这套儿童陪伴设备搭载了 AI 语音助手，支持多轮对话、拍照问答和语音控制。</p>
+  <div class="ai-gallery">
+    <figure>
+      <button class="image-button" aria-label="放大查看儿童陪伴机器人"><img src="assets/images/companions.webp" alt="儿童陪伴机器人" width="821" height="463" loading="lazy"></button>
+      <figcaption>儿童陪伴机器人<span class="note">孩子可以跟机器人聊天、提问。机器人用语音回答，屏幕上会显示不同的表情。</span></figcaption>
+    </figure>
+    <figure>
+      <button class="image-button" aria-label="放大查看AI 视觉问答终端"><img src="assets/images/ai-device.webp" alt="AI 视觉问答终端" width="434" height="629" loading="lazy"></button>
+      <figcaption>AI 视觉问答终端<span class="note">孩子可以把物品放在摄像头前提问，终端会拍照识别，再用语音回答。</span></figcaption>
+    </figure>
+    <figure>
+      <button class="image-button" aria-label="放大查看终端底座小车"><img src="assets/images/ai-prototype.webp" alt="终端底座小车" width="407" height="518" loading="lazy"></button>
+      <figcaption>终端底座小车<span class="note">把终端插到底座上，就能用语音指挥小车。AI 会结合语音指令和视觉识别结果控制小车自主行驶。</span></figcaption>
+    </figure>
+  </div>
+  <figure class="ai-activation">
+    <button class="image-button" aria-label="放大查看智控台 · 设备激活管理"><img src="assets/images/ai-activation.webp" alt="智控台 · 设备激活管理" width="2862" height="1468" loading="lazy"></button>
+    <figcaption>智控台 · 设备激活管理<span class="note">每台设备激活后都会自动在后台注册。管理员可以查看已注册的设备，为每台设备配置可用功能和有效期。</span></figcaption>
+  </figure>
+</section>
+<section class="work" id="robot" aria-labelledby="robot-title">
+  <div class="heading"><span class="num" aria-hidden="true">03</span><h2 id="robot-title">机器人控制</h2><span class="date"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1.5a7.5 6 0 0 1 15 0V21"/></svg>独立开发</span></div>
+  <p class="intro">Detector 是一套用于工业检测和安防现场的嗅探机器人控制系统。检测人员通过工业平板操控机器人进行物质检测，识别结果会实时显示在平板上。</p>
+  <div class="project-pair">
+    <figure>
+      <button class="image-button" aria-label="放大查看嗅探机器人"><img src="assets/images/robot-field.jpg" alt="嗅探机器人" width="1279" height="1706" loading="lazy"></button>
+      <figcaption>嗅探机器人<span class="note">通过升降杆和机械臂调整检测位置，支持粗嗅探和精嗅探两种自动检测模式。</span></figcaption>
+    </figure>
+    <figure>
+      <button class="image-button" aria-label="放大查看手持控制终端"><img src="assets/images/robot-control.jpg" alt="手持控制终端" width="960" height="1280" loading="lazy"></button>
+      <figcaption>手持控制终端<span class="note">操作人员可以在平板上切换检测模式，实时查看设备状态、异常告警和检测特征曲线。</span></figcaption>
+    </figure>
+  </div>
+</section>
+<div id="more">
+  <details id="payments">
+    <summary><span class="num" aria-hidden="true">04</span><span>新大陆支付 · POS 收单应用</span><span class="date"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg>2017.07 — 2020.08</span></summary>
+    <p class="intro">这款收单应用运行在浦发银行的智能 POS 机上，供商户收款、查询账单和打印交易小票。</p>
+    <figure class="pos">
+      <button class="image-button" aria-label="放大查看新大陆支付 · POS 收单应用"><img loading="lazy" data-src="assets/images/pos.jpg" alt="新大陆支付 · POS 收单应用" width="1256" height="1838"></button>
+      <figcaption>POS 收款<span class="note">收银员输入交易金额后，可选择刷卡、NFC 或扫码等方式收款。</span></figcaption>
+    </figure>
+  </details>
+  <details id="connected">
+    <summary><span class="num" aria-hidden="true">05</span><span>索尼（劳务派遣）</span><span class="date"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg>2020.11 — 2024.05</span></summary>
+    <p class="intro">ChinaHome 是索尼为中国市场开发的智能电视桌面，接入腾讯、华数等影音服务，支持家庭成员切换角色、手机遥控和智能家居控制。</p>
+    <div class="sony-gallery">
+      <div class="sony-wide">
+        <figure>
+          <button class="image-button" aria-label="放大查看多角色"><img data-src="assets/images/roles.png" alt="多角色" width="1792" height="828" loading="lazy"></button>
+          <figcaption>多角色<span class="note">切换家庭成员的角色后，电视会同步切换影视推荐、字体和显示设置。少儿角色还可以开启护眼模式。</span></figcaption>
+        </figure>
+        <figure>
+          <button class="image-button" aria-label="放大查看IoT 智能家居"><img data-src="assets/images/iot.jpg" alt="IoT 智能家居" width="4032" height="3024" loading="lazy"></button>
+          <figcaption>IoT 智能家居<span class="note">电视接入京东小家平台，用户可以在电视上控制家中的智能设备，也可以用语音唤醒腾讯小微。</span></figcaption>
+        </figure>
+      </div>
+      <figure class="remote">
+        <button class="image-button remote-stage" aria-label="放大查看手机畅联 · 电视遥控"><img data-src="assets/images/remote.png" alt="手机畅联 · 电视遥控" width="828" height="1792" loading="lazy"></button>
+        <figcaption>手机畅联 · 电视遥控<span class="note">手机与电视连接后，手机端接收电视状态并发送遥控指令。</span></figcaption>
+      </figure>
+    </div>
+  </details>
+  <details id="earthquake">
+    <summary><span class="num" aria-hidden="true">06</span><span>地震预警终端</span><span class="date"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1.5a7.5 6 0 0 1 15 0V21"/></svg>独立开发</span></summary>
+    <p class="intro">这款大屏应用接收地震预警、速报和演练消息。收到符合告警条件的预警时，终端会通过声音和灯光提醒现场人员。</p>
+    <div class="project-pair">
+      <figure>
+        <button class="image-button" aria-label="放大查看预警倒计时"><img data-src="assets/images/earthquake-alert.jpg" alt="预警倒计时" width="3024" height="4032" loading="lazy"></button>
+        <figcaption>预警倒计时<span class="note">屏幕显示地震波预计到达本地的剩余时间、震中位置、震级和本地预估烈度。</span></figcaption>
+      </figure>
+      <figure>
+        <button class="image-button" aria-label="放大查看终端首页"><img data-src="assets/images/earthquake-terminal.jpg" alt="终端首页" width="3024" height="4032" loading="lazy"></button>
+        <figcaption>终端首页<span class="note">平时可以查看网络和设备状态，浏览历史预警消息，选择一条记录查看详情或回放。</span></figcaption>
+      </figure>
+    </div>
+  </details>
+</div>
+</main>
+<footer><span>牛佳俊 · Android 开发工程师</span><a href="#top">返回顶部<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer>
+</div>
+<dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-bar"><span class="viewer-title" id="viewer-title"></span><div><span class="viewer-count" id="viewer-count"></span><button class="viewer-close" id="close-viewer" aria-label="关闭图片预览">×</button></div></div><img class="viewer-image" id="viewer-image" alt=""><div class="viewer-footer"><span>← → 切换 · Esc 关闭</span><div class="viewer-nav"><button id="previous-image" aria-label="上一张图片">←</button><button id="next-image" aria-label="下一张图片">→</button></div></div></dialog>
+<script>
+    (()=>{
+      const nav = document.querySelector('nav');
+      const toTop = nav.querySelector('.to-top');
+      const links = [...nav.querySelectorAll('a:not(.to-top)')];
+      const sections = links.map(link => document.querySelector(link.hash));
+      function markSection() {
+        const offset = nav.offsetHeight + 42;
+        const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+        const idx = atEnd ? sections.length - 1 : Math.max(0, sections.filter(section => section.getBoundingClientRect().top <= offset).length - 1);
+        links.forEach((link, i) => {
+          if (i === idx) {
+            if (!link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
+          } else link.removeAttribute('aria-current');
+        });
+        toTop.hidden = window.scrollY < 180;
+      }
+      window.addEventListener('scroll', markSection, {passive:true});
+      window.addEventListener('resize', markSection);
+      document.addEventListener('toggle', markSection, true);
+      markSection();
+      const loadGroup = group => {
+        if (!group.open) return;
+        group.querySelectorAll('img[data-src]').forEach(img=>{
+          img.src = img.dataset.src;
+          img.removeAttribute('data-src');
+        });
+      };
+      document.querySelectorAll('details').forEach(group=>{
+        group.addEventListener('toggle',()=>loadGroup(group));
+        loadGroup(group);
+      });
+      const buttons=[...document.querySelectorAll('main .image-button')];
+      let items=[];
+      const viewer=document.querySelector('#viewer'),image=document.querySelector('#viewer-image'),title=document.querySelector('#viewer-title'),count=document.querySelector('#viewer-count');
+      let current=0,opener=null;
+      const show=(index)=>{current=(index+items.length)%items.length;const selected=items[current].querySelector('img');image.src=selected.src;image.alt=selected.alt;title.textContent=selected.alt;count.textContent=String(current+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');};
+      buttons.forEach(button=>button.addEventListener('click',()=>{
+        document.querySelectorAll('details[open]').forEach(loadGroup);
+        opener=button;
+        items=buttons.filter(entry=>!entry.closest('details:not([open])'));
+        show(items.indexOf(button));
+        viewer.showModal();
+        document.body.style.overflow='hidden';
+      }));
+      const close=()=>viewer.close();
+      document.querySelector('#close-viewer').addEventListener('click',close);
+      document.querySelector('#previous-image').addEventListener('click',()=>show(current-1));
+      document.querySelector('#next-image').addEventListener('click',()=>show(current+1));
+      viewer.addEventListener('click',event=>{if(event.target===viewer){const r=viewer.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close();}});
+      viewer.addEventListener('close',()=>{document.body.style.overflow='';opener?.focus({preventScroll:true});});
+      viewer.addEventListener('keydown',event=>{if(event.key==='ArrowRight'){event.preventDefault();show(current+1);}if(event.key==='ArrowLeft'){event.preventDefault();show(current-1);}});
+      let touchStart=null;image.addEventListener('touchstart',event=>{touchStart=event.changedTouches[0].clientX;},{passive:true});image.addEventListener('touchend',event=>{if(touchStart===null)return;const delta=event.changedTouches[0].clientX-touchStart;if(Math.abs(delta)>55)show(current+(delta<0?1:-1));touchStart=null;},{passive:true});
+    })();
+</script>
+</body>
+</html>
